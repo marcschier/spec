@@ -163,12 +163,11 @@ unpadded base64url encoding of the non-empty PublisherId's UTF-8 bytes.
 
 If both writer fields are present, they MUST identify the same DataSetWriter.
 A Descriptor can supply metadata versions in place of the corresponding event
-attributes. If both carry a metadata version, the values MUST agree. If a
-Descriptor version is outside the range of the CloudEvents `Integer` type, the
-corresponding event attribute MUST be omitted. For example, a Descriptor can
-give `opcuametadatamajorversion` as `2147483648`, but the event omits that
-attribute because the CloudEvents `Integer` maximum is `2147483647`. The same
-applies to `opcuametadataminorversion`.
+attributes. If both carry the same metadata version field, the values MUST
+agree. If a metadata version in `opcua` exceeds the CloudEvents `Integer`
+maximum of `2147483647`, the corresponding event attribute MUST be omitted.
+For example, if `opcua` gives `opcuametadatamajorversion` as `2147483648`,
+the event omits that attribute. The same applies to `opcuametadataminorversion`.
 When `dataschema` is present, metadata versions can still appear in `opcua`
 but MUST NOT appear as event attributes.
 
@@ -184,7 +183,8 @@ the WoT `type` and `subject` rules replace the OPC UA mappings above. The
 native `EventId` for an event message MUST remain in the payload. The
 Descriptor referenced by `describedby` MUST contain `opcuapublisherid` and
 at least one of `opcuadatasetwriterid` and `opcuadatasetwritername` in `opcua`,
-alongside the WoT selection.
+alongside the WoT selection. If `opcuadatasetwriterid` is absent, the writer
+name MUST be unique across all WriterGroups for that PublisherId.
 
 Two REQUIRED CloudEvents `String` attributes carry native DataSetMessage
 header values:
@@ -197,7 +197,8 @@ header values:
 `opcuasequence` replaces the native counter mapping to `sequence`. The
 CloudEvents [Sequence extension](sequence.md) is OPTIONAL for this mapping.
 If used, `sequence` expresses event order within `source` independently of
-the native counter. All other OPC UA mapping rules still apply.
+the native counter. All other OPC UA mapping rules still apply. Evaluate
+conditions on the native message type using `opcuamessagetype`, not `type`.
 
 ## Examples
 
