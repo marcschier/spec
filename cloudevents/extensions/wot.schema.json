@@ -5,6 +5,7 @@
   "properties": {
     "thingdescription": {
       "type": "object",
+      "minProperties": 1,
       "additionalProperties": { "$ref": "#/$defs/descriptionLink" }
     },
     "thingmodel": {

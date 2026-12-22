@@ -21,10 +21,10 @@ when the event uses this profile and meets the stated conditions.
 
 ## Description Selection
 
-`describedby` is REQUIRED on events that use this profile. It identifies
-the Descriptor that supplies the event's Descriptor properties. The event
-stream rules can name an entry in `thingdescription`. If the rules do not
-name an entry, `thingdescription` MUST contain exactly one entry.
+`describedby` is REQUIRED on events that use this profile. If the event
+stream rules specify a TD entry by name, the referenced Descriptor's
+`thingdescription` map MUST contain an entry with that name. Otherwise,
+the map MUST contain exactly one entry.
 
 A Consumer can retrieve the TD from the entry's `url` and use its
 [affordance selector](#affordanceselector), if present, to identify the
@@ -78,8 +78,8 @@ WoT view. The resolved WoT view remains valid when this OPTIONAL provenance
 is unavailable.
 
 The [WoT JSON Schema](wot.schema.json) validates the shapes of these
-properties when present. It does not check the linked document or selector
-target.
+properties when present. It does not check the event stream's selection
+rules, the linked document, or the selector target.
 
 ## Mapping Core Context Attributes
 
@@ -233,9 +233,10 @@ identifies the schema for the aggregate object containing both
 
 ## Relationship to Other Extensions
 
-An OPC UA data or event message that also uses this profile MUST follow
-the combined WoT mapping in the [OPC UA extension](opcua.md) for native
-message types, sequence counters, and writer identities.
+For OPC UA data and event messages, this profile requires a version of the
+[OPC UA extension](opcua.md) that defines the combined WoT mapping.
+Messages that use both MUST follow that mapping for native message types,
+sequence counters, and writer identities.
 
 [TD]: https://www.w3.org/TR/wot-thing-description11/
 [TM]: https://www.w3.org/TR/wot-thing-description11/#thing-model
