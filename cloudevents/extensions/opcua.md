@@ -417,7 +417,7 @@ describedby: https://registry.example/descriptorgroups/streams/descriptors/pump7
 dataschema: https://schemas.example/pump-process-data/versions/3
 opcuamessagetype: ua-keyframe
 opcuasequence: 4294967295
-traceparent: 4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-00000011
+traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01
 recordedtime: 2026-10-29T12:00:01Z
 
 Payload:
