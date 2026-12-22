@@ -9,6 +9,12 @@
     }
   },
   "$defs": {
+    "primPath": {
+      "$comment": "Check ASCII identifier syntax and path separators without excluding Unicode prim names.",
+      "type": "string",
+      "pattern": "^(?:[A-Za-z0-9_/]|[^\\u0000-\\u007F\\s])+(?![\\s\\S])",
+      "not": { "pattern": "(^|/)[0-9]|//|/$" }
+    },
     "assetReference": {
       "type": "object",
       "required": ["url"],
@@ -19,8 +25,8 @@
           "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://(?:[^/?#@\\s]*@)?(?:\\[[^\\]\\s/?#]+\\]|[^\\[\\]:@/?#\\s]+)(?::[0-9]*)?(?:[/?][^#\\s]*)?(?![\\s\\S])"
         },
         "primpath": {
-          "type": "string",
-          "pattern": "^/[^/.{}:\\s]+(?:/[^/.{}:\\s]+)*(?![\\s\\S])"
+          "$ref": "#/$defs/primPath",
+          "pattern": "^/"
         },
         "fieldmode": { "const": "byname" },
         "fieldmappings": {
@@ -35,8 +41,8 @@
                 "pattern": "^/(?:[^~]|~[01])*(?![\\s\\S])"
               },
               "prim": {
-                "type": "string",
-                "pattern": "^[^/.{}:\\s]+(?:/[^/.{}:\\s]+)*(?![\\s\\S])"
+                "$ref": "#/$defs/primPath",
+                "pattern": "^[^/]"
               }
             }
           }

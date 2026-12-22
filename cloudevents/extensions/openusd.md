@@ -62,7 +62,7 @@ defines neither a default asset nor Consumer selection rules.
   with that prim and anchors any field mappings.
 - Constraints:
   - OPTIONAL. Omission selects the asset as a whole.
-  - The Publisher MUST identify an existing prim in that stage when it
+  - The Producer MUST identify an existing prim in that stage when it
     provides `primpath`. Null, empty, root (`/`), relative, and property
     paths are invalid, as are paths containing variant selections.
   - An OpenUSD path that does not resolve in the stage identifies no prim.
@@ -98,8 +98,9 @@ Mapping an OpenUSD prim to a WoT affordance is outside the scope of this
 extension. OpenUSD defines how asset dependencies are resolved.
 
 The [OpenUSD JSON Schema](openusd.schema.json) validates the shape of the
-`usdasset` property when present. It does not check that distinct mappings
-use distinct `field` pointers or that prim paths resolve in the stage.
+`usdasset` property when present. It does not check OpenUSD's Unicode
+identifier rules, whether prim paths resolve in the stage, or whether
+distinct mappings use distinct `field` pointers.
 
 ## Examples
 
